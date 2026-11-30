@@ -107,7 +107,7 @@ service:
   externalTrafficPolicy: ""
 
 # Set a NetworkPolicy with:
-# ingress only on service.port
+# ingress only on service.port from alloy-metrics
 # no egress permitted
 networkPolicy:
   enabled: false
