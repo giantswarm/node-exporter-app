@@ -7,6 +7,10 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 
 ## [Unreleased]
 
+### Changed
+
+- Render the network policy only when the exporter runs on the pod network, and allow metrics scraping only from the monitoring agent.
+
 ## [1.21.2] - 2026-11-26
 
 ### Added
