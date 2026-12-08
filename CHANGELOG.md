@@ -9,6 +9,7 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 
 ### Changed
 
+- Stop collecting per-node series nobody reads: pod network interfaces in the network and ethtool collectors, ethtool stats other than the AWS ENA allowance counters, systemd units other than the ones alerts and runbooks check, and the XFS collector (giantswarm/giantswarm#38930).
 - Render the network policy only when the exporter runs on the pod network, and allow metrics scraping only from the monitoring agent.
 
 ## [1.21.2] - 2026-11-26
