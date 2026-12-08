@@ -107,7 +107,7 @@ service:
   externalTrafficPolicy: ""
 
 # Set a NetworkPolicy with:
-# ingress only on service.port
+# ingress only on service.port from alloy-metrics
 # no egress permitted
 networkPolicy:
   enabled: false
@@ -121,6 +121,9 @@ env: {}
 kyvernoPolicyExceptions:
   enabled: true
   namespace: kube-system
+  legacy:
+    # Renders the kyverno.io/v2 PolicyException, which applies to ClusterPolicies only. Will be used as a global switch in a future release.
+    enabled: true
 
 prometheus:
   monitor:

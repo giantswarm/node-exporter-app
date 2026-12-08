@@ -10,6 +10,14 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 ### Changed
 
 - Stop collecting per-node series nobody reads: pod network interfaces in the network and ethtool collectors, ethtool stats other than the AWS ENA allowance counters, systemd units other than the ones alerts and runbooks check, and the XFS collector (giantswarm/giantswarm#38930).
+- Render the network policy only when the exporter runs on the pod network, and allow metrics scraping only from the monitoring agent.
+
+## [1.21.2] - 2026-11-26
+
+### Added
+
+- Add a `policies.kyverno.io/v1` PolicyException next to the `kyverno.io/v2` one, so the exception also applies to the CEL (ValidatingPolicy) versions of the policies. The CEL one is always rendered; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy one.
+- Label the `kyverno.io/v2` PolicyException with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark it as migrated to CEL.
 
 ## [1.21.1] - 2026-11-16
 
@@ -354,7 +362,8 @@ Note: Version number 1.0.0 was skipped to align the version with other default a
 - Separate pod security policy for node-exporter and node-exporter-migration workloads.
 - Security context with non-root user (`nobody`) for running node-exporter inside container.
 
-[Unreleased]: https://github.com/giantswarm/node-exporter-app/compare/v1.21.1...HEAD
+[Unreleased]: https://github.com/giantswarm/node-exporter-app/compare/v1.21.2...HEAD
+[1.21.2]: https://github.com/giantswarm/node-exporter-app/compare/v1.21.1...v1.21.2
 [1.21.1]: https://github.com/giantswarm/node-exporter-app/compare/v1.21.0...v1.21.1
 [1.21.0]: https://github.com/giantswarm/node-exporter-app/compare/v1.20.13...v1.21.0
 [1.20.13]: https://github.com/giantswarm/node-exporter-app/compare/v1.20.12...v1.20.13
