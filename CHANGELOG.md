@@ -7,6 +7,8 @@ and this project's packages adheres to [Semantic Versioning](http://semver.org/s
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-17
+
 ### Changed
 
 - Stop collecting per-node series nobody reads: pod network interfaces in the network and ethtool collectors, ethtool stats other than the AWS ENA allowance counters, systemd units and sockets other than the units alerts and runbooks check, `node_filesystem_readonly`, `node_filesystem_device_error`, `node_scrape_collector_duration_seconds` and the XFS collector (giantswarm/giantswarm#38930).
@@ -362,7 +364,8 @@ Note: Version number 1.0.0 was skipped to align the version with other default a
 - Separate pod security policy for node-exporter and node-exporter-migration workloads.
 - Security context with non-root user (`nobody`) for running node-exporter inside container.
 
-[Unreleased]: https://github.com/giantswarm/node-exporter-app/compare/v1.21.2...HEAD
+[Unreleased]: https://github.com/giantswarm/node-exporter-app/compare/v1.22.0...HEAD
+[1.22.0]: https://github.com/giantswarm/node-exporter-app/compare/v1.21.2...v1.22.0
 [1.21.2]: https://github.com/giantswarm/node-exporter-app/compare/v1.21.1...v1.21.2
 [1.21.1]: https://github.com/giantswarm/node-exporter-app/compare/v1.21.0...v1.21.1
 [1.21.0]: https://github.com/giantswarm/node-exporter-app/compare/v1.20.13...v1.21.0
